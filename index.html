@@ -271,8 +271,10 @@
             const labels = lista.map(x => x.Produto);
             const estoquesAtuais = lista.map(x => x.Estoque);
             const maxs = lista.map(x => x.Max);
-            const coberturas = lista.map(x => x.Cobertura);
-            const coresCob = lista.map(x => x.Status === 'OK' ? '#10b981' : (x.Status === 'Atenção' ? '#f59e0b' : '#ef4444'));
+
+            // Cobertura calculada comparando Estoque Atual x Estoque Máximo (sem descontar agendado)
+            const coberturasReais = lista.map(x => x.Max > 0 ? Math.round((x.Estoque / x.Max) * 100) : 0);
+            const coresCobReais = coberturasReais.map(cob => cob >= 70 ? '#10b981' : (cob >= 30 ? '#f59e0b' : '#ef4444'));
 
             if(chart1) chart1.destroy();
             if(chart2) chart2.destroy();
@@ -306,7 +308,7 @@
                 type: 'bar',
                 data: {
                     labels: labels,
-                    datasets: [{ label: 'Cobertura (%)', data: coberturas, backgroundColor: coresCob }]
+                    datasets: [{ label: 'Cobertura (%)', data: coberturasReais, backgroundColor: coresCobReais }]
                 },
                 options: {
                     indexAxis: 'y',
