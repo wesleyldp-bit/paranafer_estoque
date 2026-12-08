@@ -128,7 +128,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <div class="bg-cardBg p-5 rounded-2xl border border-borderNavy shadow-lg">
             <h3 class="text-md font-bold text-white mb-4 flex items-center gap-2">
-                <i class="fa-solid fa-chart-bar text-blue-400"></i> Saldo Disponível vs. Estoque Máximo (Peças)
+                <i class="fa-solid fa-chart-bar text-blue-400"></i> Estoque Atual vs. Estoque Máximo (Peças)
             </h3>
             <div class="h-64">
                 <canvas id="chartSaldoVsMax"></canvas>
@@ -269,7 +269,7 @@
 
         function renderGraficos(lista) {
             const labels = lista.map(x => x.Produto);
-            const saldos = lista.map(x => x.Saldo);
+            const estoquesAtuais = lista.map(x => x.Estoque);
             const maxs = lista.map(x => x.Max);
             const coberturas = lista.map(x => x.Cobertura);
             const coresCob = lista.map(x => x.Status === 'OK' ? '#10b981' : (x.Status === 'Atenção' ? '#f59e0b' : '#ef4444'));
@@ -283,7 +283,7 @@
                 data: {
                     labels: labels,
                     datasets: [
-                        { label: 'Saldo Disponível', data: saldos, backgroundColor: '#0284c7' },
+                        { label: 'Estoque Atual', data: estoquesAtuais, backgroundColor: '#0284c7' },
                         { label: 'Estoque Máximo', data: maxs, backgroundColor: 'rgba(51, 65, 85, 0.5)' }
                     ]
                 },
